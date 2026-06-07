@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>APEX TECH — Laptops, iPhones & Gadgets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --accent: #0057FF;
+      --accent-light: #e8f0ff;
+      --gray-100: #f6f6f6;
+      --gray-200: #e8e8e8;
+      --gray-400: #999;
+      --gray-600: #555;
+      --text: #1a1a1a;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 0 5%;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--black); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-icon {
+      color: var(--gray-600);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .nav-icon:hover { color: var(--black); }
+
+    .nav-cta {
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--black);
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 20px 5%;
+      z-index: 999;
+      flex-direction: column;
+      gap: 0;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu .mob-cta {
+      margin-top: 12px;
+      background: var(--black);
+      color: var(--white);
+      padding: 14px;
+      border-radius: var(--radius);
+      text-align: center;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 100px 5% 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      color: var(--black);
+      margin-bottom: 18px;
+    }
+    .hero h1 .blue { color: var(--accent); }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--gray-600);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 32px;
+      font-weight: 400;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--black);
+      transition: all 0.25s;
+    }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--black);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 13px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 2px solid var(--gray-200);
+      transition: all 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--black); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 44px;
+      padding-top: 32px;
+      border-top: 1px solid var(--gray-200);
+      flex-wrap: wrap;
+    }
+    .stat h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--black);
+      letter-spacing: -0.5px;
+    }
+    .stat p {
+      font-size: 0.78rem;
+      color: var(--gray-400);
+      font-weight: 500;
+    }
+
+    .hero-img-wrap {
+      position: relative;
+    }
+    .hero-img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .float-card {
+      position: absolute;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .float-card.c1 { bottom: 28px; left: -24px; animation: bob 3s ease-in-out infinite; }
+    .float-card.c2 { top: 28px; right: -16px; animation: bob 3s ease-in-out infinite 1.5s; }
+
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .float-icon {
+      width: 38px; height: 38px;
+      background: var(--accent-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .float-text h4 { font-size: 0.85rem; font-weight: 700; color: var(--black); }
+    .float-text p { font-size: 0.72rem; color: var(--gray-400); font-weight: 400; }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--black);
+      padding: 13px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex;
+      gap: 48px;
+      animation: scroll 22s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .ticker-item i { color: var(--accent); font-size: 0.65rem; }
+    @keyframes scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── SHARED ── */
+    section { padding: 88px 5%; }
+
+    .label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--black);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .sec-sub {
+      font-size: 0.95rem;
+      color: var(--gray-600);
+      max-width: 480px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+      font-weight: 400;
+    }
+
+    /* ── CATEGORIES ── */
+    .categories { background: var(--gray-100); border-radius: 28px; margin: 0 2%; }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .cat-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .cat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,87,255,0.09);
+    }
+
+    .cat-icon {
+      width: 58px; height: 58px;
+      background: var(--accent-light);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.5rem;
+      color: var(--accent);
+      transition: all 0.3s;
+    }
+    .cat-card:hover .cat-icon { background: var(--accent); color: var(--white); }
+    .cat-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--black); margin-bottom: 3px; }
+    .cat-card p { font-size: 0.78rem; color: var(--gray-400); font-weight: 400; }
+
+    /* ── PRODUCTS ── */
+    .products-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .view-all {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: gap 0.2s;
+    }
+    .view-all:hover { gap: 9px; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .product-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-7px);
+      box-shadow: 0 20px 48px rgba(0,87,255,0.09);
+    }
+
+    .p-img {
+      position: relative;
+      background: var(--gray-100);
+      height: 210px;
+      overflow: hidden;
+    }
+    .p-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .product-card:hover .p-img img { transform: scale(1.05); }
+
+    .p-tag {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+    .p-tag.used { background: var(--black); }
+
+    .p-wish {
+      position: absolute;
+      top: 12px; right: 12px;
+      width: 32px; height: 32px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gray-400);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .p-wish:hover { color: #ff4444; transform: scale(1.1); }
+
+    .p-body { padding: 18px; }
+    .p-brand { font-size: 0.72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-400); margin-bottom: 4px; }
+    .p-name { font-size: 0.97rem; font-weight: 700; color: var(--black); margin-bottom: 10px; }
+
+    .p-specs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .spec {
+      background: var(--gray-100);
+      color: var(--gray-600);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .p-foot { display: flex; justify-content: space-between; align-items: center; }
+    .p-price { font-size: 1.1rem; font-weight: 800; color: var(--black); }
+    .p-price small { font-size: 0.72rem; font-weight: 400; color: var(--gray-400); }
+
+    .p-btn {
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 50px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .p-btn:hover { background: var(--accent); transform: scale(1.04); }
+
+    /* ── WHY US ── */
+    .why { background: var(--black); color: var(--white); border-radius: 28px; margin: 0 2%; }
+    .why .label { color: #5588ff; }
+    .why .sec-title { color: var(--white); }
+    .why .sec-sub { color: rgba(255,255,255,0.5); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .why-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .why-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .why-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: all 0.3s;
+    }
+    .why-item:hover { background: rgba(0,87,255,0.12); border-color: rgba(0,87,255,0.3); transform: translateX(6px); }
+
+    .why-ico {
+      width: 44px; height: 44px;
+      background: rgba(0,87,255,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #5b8fff;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .why-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); margin-bottom: 5px; }
+    .why-item p { font-size: 0.84rem; color: rgba(255,255,255,0.48); line-height: 1.65; font-weight: 400; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--gray-100); border-radius: 28px; margin: 28px 2%; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all 0.3s;
+    }
+    .testi-card:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(0,0,0,0.07); }
+
+    .stars { color: #f5a623; font-size: 0.82rem; display: flex; gap: 2px; margin-bottom: 14px; }
+    .testi-text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 18px; font-style: italic; font-weight: 400; }
+
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+    .testi-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+    .testi-author h5 { font-size: 0.88rem; font-weight: 700; color: var(--black); }
+    .testi-author p { font-size: 0.73rem; color: var(--gray-400); font-weight: 400; }
+
+    /* ── CTA ── */
+    .cta-strip {
+      margin: 28px 2%;
+      background: var(--accent);
+      border-radius: 28px;
+      padding: 60px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cta-strip h2 { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 800; color: var(--white); letter-spacing: -0.8px; line-height: 1.15; }
+    .cta-strip p { color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-top: 6px; font-weight: 400; }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--accent);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.25s;
+      flex-shrink: 0;
+    }
+    .btn-white:hover { background: var(--black); color: var(--white); transform: scale(1.03); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--black); color: var(--white); padding: 64px 5% 32px; }
+
+    .foot-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .foot-logo { font-size: 1.2rem; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: -0.5px; display: inline-block; margin-bottom: 14px; }
+    .foot-logo span { color: var(--accent); }
+    .foot-desc { font-size: 0.84rem; color: rgba(255,255,255,0.42); line-height: 1.7; max-width: 270px; font-weight: 400; margin-bottom: 22px; }
+
+    .socials { display: flex; gap: 10px; }
+    .soc-btn {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .soc-btn:hover { background: var(--accent); color: var(--white); transform: translateY(-3px); }
+
+    .foot-col h4 { font-size: 0.88rem; font-weight: 700; color: var(--white); margin-bottom: 18px; }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-col ul a { font-size: 0.83rem; color: rgba(255,255,255,0.42); text-decoration: none; font-weight: 400; transition: color 0.2s; }
+    .foot-col ul a:hover { color: var(--white); }
+
+    .foot-contact { display: flex; flex-direction: column; gap: 12px; }
+    .contact-line { display: flex; align-items: flex-start; gap: 10px; font-size: 0.83rem; color: rgba(255,255,255,0.42); font-weight: 400; }
+    .contact-line i { color: var(--accent); font-size: 0.85rem; margin-top: 2px; flex-shrink: 0; }
+
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .foot-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.28); }
+    .foot-bottom-links { display: flex; gap: 20px; }
+    .foot-bottom-links a { font-size: 0.78rem; color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.2s; }
+    .foot-bottom-links a:hover { color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    .fade { opacity: 0; transform: translateY(28px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade.in { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-img { height: 320px; }
+      .foot-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 4%; }
+      .nav-links, .nav-actions { display: none; }
+      .hamburger { display: block; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 90px 4% 60px;
+        min-height: auto;
+        gap: 0;
+      }
+      .hero-img-wrap { display: none; }
+      .hero h1 { font-size: 2.2rem; letter-spacing: -1px; }
+      .hero p { font-size: 0.92rem; }
+      .hero-stats { gap: 24px; }
+      .stat h3 { font-size: 1.4rem; }
+
+      .categories, .why, .testimonials { margin: 0; border-radius: 0; }
+      .cta-strip { margin: 0; border-radius: 0; flex-direction: column; text-align: center; padding: 48px 5%; }
+
+      section { padding: 60px 4%; }
+
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+
+      .why-grid { grid-template-columns: 1fr; }
+      .why-img { display: none; }
+
+      .products-head { flex-direction: column; align-items: flex-start; }
+
+      .foot-top { grid-template-columns: 1fr; gap: 28px; }
+      .foot-bottom { flex-direction: column; text-align: center; }
+      .foot-bottom-links { justify-content: center; }
+
+      .hero-btns { flex-direction: column; }
+      .btn-dark, .btn-ghost { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.9rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cat-card { padding: 20px 12px; }
+      .cat-icon { width: 50px; height: 50px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">APEX<span>.</span>TECH</a>
+    <ul class="nav-links">
+      <li><a href="#products">Products</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <i class="fa-regular fa-magnifying-glass nav-icon"></i>
+      <i class="fa-regular fa-heart nav-icon"></i>
+      <a href="https://wa.me/2340000000000" class="nav-cta"><i class="fa-brands fa-whatsapp"></i> Order Now</a>
+    </div>
+    <button class="hamburger" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products">Products</a>
+    <a href="#categories">Categories</a>
+    <a href="#why">About Us</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/2340000000000" class="mob-cta"><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-badge fade"><i class="fa-solid fa-circle-check"></i> Verified & Trusted Tech Store</div>
+      <h1 class="fade">Premium <span class="blue">Gadgets</span><br>Delivered to You</h1>
+      <p class="fade">Laptops, iPhones, iPads, and accessories — all in one place. We sell, fix, and swap. Trusted by thousands across Nigeria.</p>
+      <div class="hero-btns fade">
+        <a href="#products" class="btn-dark"><i class="fa-solid fa-grid-2"></i> Browse Products</a>
+        <a href="https://wa.me/2340000000000" class="btn-ghost"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+      <div class="hero-stats fade">
+        <div class="stat"><h3>2,400+</h3><p>Happy Customers</p></div>
+        <div class="stat"><h3>500+</h3><p>Products Available</p></div>
+        <div class="stat"><h3>5★</h3><p>Google Rating</p></div>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=800&q=80" alt="Gadgets" class="hero-img fade">
+      <div class="float-card c1">
+        <div class="float-icon"><i class="fa-brands fa-apple"></i></div>
+        <div class="float-text"><h4>iPhone 15 Pro Max</h4><p>In stock now</p></div>
+      </div>
+      <div class="float-card c2">
+        <div class="float-icon"><i class="fa-solid fa-shield-check"></i></div>
+        <div class="float-text"><h4>Verified Seller</h4><p>100% authentic</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Free same-day delivery in Lagos</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Swap your old device for a new one</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> All devices come with warranty</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> We buy used laptops & phones</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Fast repairs — same day turnaround</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Free same-day delivery in Lagos</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Swap your old device for a new one</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> All devices come with warranty</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> We buy used laptops & phones</span>
+      <span class="ticker-item"><i class="fa-solid fa-circle"></i> Fast repairs — same day turnaround</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="label fade">What We Carry</div>
+    <div class="sec-title fade">Shop by Category</div>
+    <p class="sec-sub fade">Everything you need in one place — new, used, and refurbished options available.</p>
+    <div class="cat-grid">
+      <a href="#" class="cat-card fade">
+        <div class="cat-icon"><i class="fa-solid fa-laptop"></i></div>
+        <h3>Laptops</h3><p>120+ available</p>
+      </a>
+      <a href="#" class="cat-card fade">
+        <div class="cat-icon"><i class="fa-brands fa-apple"></i></div>
+        <h3>iPhones</h3><p>All models in stock</p>
+      </a>
+      <a href="#" class="cat-card fade">
+        <div class="cat-icon"><i class="fa-solid fa-tablet-screen-button"></i></div>
+        <h3>iPads & Tablets</h3><p>New & refurbished</p>
+      </a>
+      <a href="#" class="cat-card fade">
+        <div class="cat-icon"><i class="fa-solid fa-headphones"></i></div>
+        <h3>Accessories</h3><p>Chargers, cases & more</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="products-head">
+      <div>
+        <div class="label fade">Our Stock</div>
+        <div class="sec-title fade">Featured Products</div>
+        <p class="sec-sub fade" style="margin-bottom:0">Fresh drops. Best prices. All verified.</p>
+      </div>
+      <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80" alt="MacBook Pro">
+          <span class="p-tag">New</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">Apple</div>
+          <div class="p-name">MacBook Pro 14" M3</div>
+          <div class="p-specs">
+            <span class="spec">16GB RAM</span><span class="spec">512GB SSD</span><span class="spec">M3 Chip</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦2,100,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&q=80" alt="iPhone 15">
+          <span class="p-tag">New</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">Apple</div>
+          <div class="p-name">iPhone 15 Pro Max</div>
+          <div class="p-specs">
+            <span class="spec">256GB</span><span class="spec">Titanium</span><span class="spec">A17 Pro</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦1,350,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&q=80" alt="Dell XPS">
+          <span class="p-tag used">Fairly Used</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">Dell</div>
+          <div class="p-name">XPS 15 (2023)</div>
+          <div class="p-specs">
+            <span class="spec">32GB RAM</span><span class="spec">1TB SSD</span><span class="spec">Core i9</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦780,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80" alt="iPad Pro">
+          <span class="p-tag">New</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">Apple</div>
+          <div class="p-name">iPad Pro 12.9" M2</div>
+          <div class="p-specs">
+            <span class="spec">256GB</span><span class="spec">Wi-Fi + 5G</span><span class="spec">M2 Chip</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦960,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&q=80" alt="HP Spectre">
+          <span class="p-tag used">Fairly Used</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">HP</div>
+          <div class="p-name">Spectre x360 14</div>
+          <div class="p-specs">
+            <span class="spec">16GB RAM</span><span class="spec">512GB SSD</span><span class="spec">i7 12th</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦490,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card fade">
+        <div class="p-img">
+          <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=600&q=80" alt="iPhone 13">
+          <span class="p-tag used">Used</span>
+          <button class="p-wish"><i class="fa-regular fa-heart"></i></button>
+        </div>
+        <div class="p-body">
+          <div class="p-brand">Apple</div>
+          <div class="p-name">iPhone 13 Pro</div>
+          <div class="p-specs">
+            <span class="spec">128GB</span><span class="spec">Sierra Blue</span><span class="spec">A15</span>
+          </div>
+          <div class="p-foot">
+            <div class="p-price">₦380,000 <small>/ unit</small></div>
+            <button class="p-btn"><i class="fa-brands fa-whatsapp"></i> Order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="why-grid">
+      <div>
+        <div class="label fade">Why Choose Us</div>
+        <div class="sec-title fade">We Don't Just Sell — We Serve</div>
+        <p class="sec-sub fade">Built on trust, transparency, and the best prices in the market.</p>
+        <div class="why-list">
+          <div class="why-item fade">
+            <div class="why-ico"><i class="fa-solid fa-shield-check"></i></div>
+            <div><h4>100% Authentic Devices</h4><p>Every device verified before it reaches you. No clones, no fakes — ever.</p></div>
+          </div>
+          <div class="why-item fade">
+            <div class="why-ico"><i class="fa-solid fa-rotate"></i></div>
+            <div><h4>Sell, Fix & Swap</h4><p>Have an old device? Swap towards a new one or sell it directly to us.</p></div>
+          </div>
+          <div class="why-item fade">
+            <div class="why-ico"><i class="fa-solid fa-headset"></i></div>
+            <div><h4>After-Sales Support</h4><p>Available on WhatsApp 7 days a week for any questions after purchase.</p></div>
+          </div>
+          <div class="why-item fade">
+            <div class="why-ico"><i class="fa-solid fa-tag"></i></div>
+            <div><h4>Best Market Prices</h4><p>Fair pricing always. No hidden charges, no inflation when you show up.</p></div>
+          </div>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=700&q=80" alt="Tech store" class="why-img fade">
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="label fade">Reviews</div>
+    <div class="sec-title fade">What Our Customers Say</div>
+    <p class="sec-sub fade">Real people. Real purchases. Real reviews.</p>
+    <div class="testi-grid">
+      <div class="testi-card fade">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testi-text">"Got my MacBook Pro delivered same day I ordered. Condition was exactly as described. These guys are legit, no dulling."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Customer" class="testi-avatar">
+          <div><h5>Chukwuemeka O.</h5><p>Lagos, Nigeria</p></div>
+        </div>
+      </div>
+      <div class="testi-card fade">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="testi-text">"Swapped my iPhone 11 and topped up for a 15 Pro Max. Process was smooth and they gave me a fair value for the old device."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Customer" class="testi-avatar">
+          <div><h5>Adaeze N.</h5><p>Abuja, Nigeria</p></div>
+        </div>
+      </div>
+      <div class="testi-card fade">
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <p class="testi-text">"My HP screen was cracked. They fixed it in one day. Very professional and the price was very reasonable."</p>
+        <div class="testi-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Customer" class="testi-avatar">
+          <div><h5>Tunde A.</h5><p>Port Harcourt, Nigeria</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-strip fade" id="contact">
+    <div>
+      <h2>Ready to Get Your Next Device?</h2>
+      <p>Chat us on WhatsApp and we'll help you find exactly what you need.</p>
+    </div>
+    <a href="https://wa.me/2340000000000" class="btn-white"><i class="fa-brands fa-whatsapp"></i> Chat Us Now</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-top">
+      <div>
+        <a href="#" class="foot-logo">APEX<span>.</span>TECH</a>
+        <p class="foot-desc">Nigeria's trusted destination for premium laptops, iPhones, iPads, gadgets, and accessories. We sell, fix, and swap.</p>
+        <div class="socials">
+          <a href="#" class="soc-btn"><i class="fa-brands fa-tiktok"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="soc-btn"><i class="fa-brands fa-facebook"></i></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#">Laptops</a></li>
+          <li><a href="#">iPhones</a></li>
+          <li><a href="#">iPads</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Fairly Used</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Device Repair</a></li>
+          <li><a href="#">Buy Used Devices</a></li>
+          <li><a href="#">Device Swap</a></li>
+          <li><a href="#">Trade-In</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <div class="foot-contact">
+          <div class="contact-line"><i class="fa-solid fa-location-dot"></i> Alaba International Market, Lagos</div>
+          <div class="contact-line"><i class="fa-brands fa-whatsapp"></i> +234 000 000 0000</div>
+          <div class="contact-line"><i class="fa-solid fa-clock"></i> Mon–Sat: 8AM – 7PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 Apex Tech. All rights reserved. Built by <strong>Lambo Code</strong>.</p>
+      <div class="foot-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hamburger
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      const icon = btn.querySelector('i');
+      icon.className = menu.classList.contains('open') ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+    menu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        menu.classList.remove('open');
+        btn.querySelector('i').className = 'fa-solid fa-bars';
+      });
+    });
+
+    // Scroll fade
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 70);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+    // Wishlist
+    document.querySelectorAll('.p-wish').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = btn.querySelector('i');
+        i.classList.toggle('fa-regular');
+        i.classList.toggle('fa-solid');
+        btn.style.color = i.classList.contains('fa-solid') ? '#ff4444' : '';
+      });
+    });
+  </script>
+</body>
+</html>
